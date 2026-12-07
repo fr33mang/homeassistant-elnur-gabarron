@@ -7,7 +7,7 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import ElnurGabarronAPI, ElnurGabarronAPIError
-from .const import CONF_SERIAL_ID, DEFAULT_SERIAL_ID, DOMAIN
+from .const import CONF_EXTERNAL_METERS, CONF_SERIAL_ID, DEFAULT_SERIAL_ID, DOMAIN
 from .socketio_coordinator import ElnurSocketIOCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -75,6 +75,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # This will update zone names dynamically when dev_data is received
     _LOGGER.debug("Starting Socket.IO real-time listener...")
     await coordinator.async_start(entry)
+
+    meters = entry.options.get(CONF_EXTERNAL_METERS)
+
+    async def reload_on_meter_change(hass: HomeAssistant, updated_entry: ConfigEntry) -> None:
+        if updated_entry.options.get(CONF_EXTERNAL_METERS) != meters:
+            await hass.config_entries.async_reload(updated_entry.entry_id)
+
+    entry.async_on_unload(entry.add_update_listener(reload_on_meter_change))
 
     _LOGGER.debug("Elnur Gabarron integration setup complete")
     return True

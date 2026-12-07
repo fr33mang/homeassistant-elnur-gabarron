@@ -11,6 +11,9 @@ DOMAIN = "elnur_gabarron"
 
 # Configuration
 CONF_SERIAL_ID = "serial_id"
+CONF_EXTERNAL_METERS = "external_meters"
+CONF_POWER_SENSOR = "power_sensor"
+CONF_ENERGY_SENSOR = "energy_sensor"
 
 # API Constants
 API_BASE_URL = "https://api-elnur.helki.com"

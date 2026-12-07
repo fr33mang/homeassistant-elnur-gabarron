@@ -13,7 +13,15 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, build_device_info, iter_resolvable_zones
+from .const import (
+    CONF_ENERGY_SENSOR,
+    CONF_EXTERNAL_METERS,
+    CONF_POWER_SENSOR,
+    DOMAIN,
+    build_device_info,
+    iter_resolvable_zones,
+)
+from .external_meter import ExternalMeterSensor
 from .socketio_coordinator import ElnurSocketIOCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -247,7 +255,8 @@ async def async_setup_entry(
     """Set up Elnur Gabarron sensor entities."""
     coordinator: ElnurSocketIOCoordinator = hass.data[DOMAIN][entry.entry_id]
 
-    entities: list[ElnurGabarronSensor] = []
+    entities: list[SensorEntity] = []
+    meters = entry.options.get(CONF_EXTERNAL_METERS, {})
     for zone_key, zone_data, actual_device_id, zone_id in iter_resolvable_zones(coordinator.data):
         zone_name = zone_data.get("name", f"Heater Zone {zone_id}")
 
@@ -260,6 +269,17 @@ async def async_setup_entry(
                     zone_id,
                     zone_name,
                     description,
+                )
+            )
+
+        if link := meters.get(f"{actual_device_id}_zone{zone_id}"):
+            device_info = build_device_info(zone_data, actual_device_id, zone_id, zone_name)
+            power = link[CONF_POWER_SENSOR]
+            energy = link.get(CONF_ENERGY_SENSOR)
+            entities.extend(
+                (
+                    ExternalMeterSensor(device_info, power, energy=False),
+                    ExternalMeterSensor(device_info, energy or power, energy=True, integrate_power=energy is None),
                 )
             )
 
