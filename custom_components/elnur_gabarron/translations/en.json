@@ -18,5 +18,31 @@
     "abort": {
       "already_configured": "This account is already configured"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Link an external meter",
+        "description": "Choose the Elnur device whose consumption the meter measures.",
+        "data": {
+          "device": "Elnur device"
+        }
+      },
+      "meter": {
+        "title": "External meter sensors",
+        "description": "Select a power sensor. If you leave energy blank, Home Assistant calculates it from power. Clear both fields to unlink the meter.",
+        "data": {
+          "power_sensor": "External power sensor",
+          "energy_sensor": "External cumulative energy sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_source": "Select a sensor from another integration with the correct device class and unit. Energy sensors must report a cumulative total.",
+      "power_required": "Select a power sensor, or clear both fields to unlink the meter."
+    },
+    "abort": {
+      "no_devices": "No Elnur devices are registered for this integration entry yet."
+    }
   }
 }

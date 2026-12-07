@@ -53,6 +53,18 @@ Go to **Settings** → **Devices & Services** → **Add Integration**, search fo
 - **Email** and **Password** — your Elnur account, the same one used at https://remotecontrol.elnur.es
 - **Serial ID** — leave at `7` unless you know your account uses a different one
 
+### External power meter (optional)
+
+1. In **Settings > Devices & Services > Integrations**, open **Elnur Gabarron** and select **Configure** on your account entry. The entry may be named after your home.
+2. Select the radiator or other Elnur device you want to meter.
+3. Select an existing **power** sensor from the smart plug, circuit meter, or other meter that measures that device. Optionally select a cumulative **energy** sensor (`total` or `total_increasing`) from the same meter. Save and repeat for any other devices.
+
+The selected device gets **Metered Power** (W) and **Metered Energy** (kWh). Its existing Elnur **Power** sensor is unchanged. You can add **Metered Energy** to the Energy dashboard under **Individual devices**. Don't add both it and the original meter's energy sensor for the same load.
+
+If you only link power, energy is calculated using the last known power reading and updates at least once a minute while the source is available. If you also link energy, the integration counts increases in the meter's cumulative reading. In either case, **Metered Energy** measures consumption from the time you link it and keeps its running total across restarts; it doesn't backfill periods when the source or integration was unavailable.
+
+To unlink a meter, return to **Configure**, select the device, clear both fields, and save.
+
 ## Entities
 
 Each heater zone is a separate device with the entities below. No empty hub device is created.

@@ -251,7 +251,7 @@ async def test_async_setup_entry_creates_every_sensor_for_every_zone():
     coordinator.data = {ZONE_KEY: ZONE_OFF, second_key: {**ZONE_OFF, "zone_id": 3, "name": "Test Zone B"}}
 
     hass = MagicMock()
-    entry = MagicMock()
+    entry = MagicMock(options={})
     hass.data = {DOMAIN: {entry.entry_id: coordinator}}
     added = []
 
@@ -272,7 +272,7 @@ async def test_device_id_comes_from_the_payload_not_the_zone_key():
     coordinator.data = {"some_zone_key_zone2": {**ZONE_OFF, "device_id": "dev_zone_with_underscores", "zone_id": 2}}
 
     hass = MagicMock()
-    entry = MagicMock()
+    entry = MagicMock(options={})
     hass.data = {DOMAIN: {entry.entry_id: coordinator}}
     added = []
 
@@ -309,7 +309,7 @@ async def test_setup_skips_a_broken_zone_and_keeps_the_healthy_ones(broken_zone)
     }
 
     hass = MagicMock()
-    entry = MagicMock()
+    entry = MagicMock(options={})
     hass.data = {DOMAIN: {entry.entry_id: coordinator}}
     added = []
 
@@ -332,7 +332,7 @@ async def test_setup_refuses_when_no_zone_resolves():
     coordinator.data = {ZONE_KEY: _zone_missing("device_id")}
 
     hass = MagicMock()
-    entry = MagicMock()
+    entry = MagicMock(options={})
     hass.data = {DOMAIN: {entry.entry_id: coordinator}}
     added = []
 
